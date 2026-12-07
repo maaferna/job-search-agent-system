@@ -9,7 +9,8 @@
 **An agentic decision-support system for a job search:** capture postings, triage them against explicit
 rules, compose a CV for each posting from a library of verified facts, pass it through quality checks and
 record every decision — with a human reading and approving every document, and making every submission.
-About 14,800 postings seen, 822 analyzed in writing, 77 documents sent: it discards far more than it sends.
+About 14,800 postings seen, 822 analyzed in writing, 77 documents sent (as of October 2026): it discards far
+more than it sends.
 
 [Architecture](docs/architecture.md) · [The board](docs/board.md) · [Audits](docs/audits.md) ·
 [Quality controls](docs/quality-controls.md) · [Decisions (ADR)](docs/decisions/) ·
@@ -28,8 +29,8 @@ About 14,800 postings seen, 822 analyzed in writing, 77 documents sent: it disca
 >   orden.
 > - **Quién decide:** ningún documento sale sin que el autor lea y apruebe su texto completo, y el envío
 >   siempre lo hace el autor.
-> - **No es un bot que postula en masa:** unos 14.800 avisos vistos, 822 analizados por escrito y
->   77 postulaciones enviadas.
+> - **No es un bot que postula en masa:** a octubre de 2026, unos 14.800 avisos vistos, 822 analizados
+>   por escrito y 77 postulaciones enviadas.
 > - **Qué se publica:** el sistema real es privado porque contiene datos personales; aquí está su diseño,
 >   con capturas generadas con **datos inventados**.
 >
