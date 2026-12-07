@@ -1,5 +1,5 @@
 # image-manifest
-# image: social-card.png sha256=50ae8b730cca6d0b11fbf8c7c2ba7e97883868c462fbe1e32b56a66fc840e45e
+# image: social-card.png sha256=1cec6d8c51859ff42a86a59e014fbde1133b8a70ef9754d598082b14a18049cc
 # source: tools/social-card.html, rendered by tools/poster.py (social preview card; aggregate numbers only)
 # visible text below
 
@@ -7,16 +7,13 @@ CLAUDE CODE · HUMAN IN THE LOOP · PUBLIC-SAFE DOCUMENTATION
 Agentic Job-Search
 Decision Support System
 An AI agent reads, filters and composes. A human approves every document and makes every submission.
-~14,800
+~15,200
 postings seen
 →
-822
+858
 analyzed in writing
 →
-G1–G12
-blocking checks
-→
-77
+78
 sent, by the human
 github.com/maaferna/job-search-agent-system
-architecture · controls · decisions · reference code
+figures: a snapshot of 2026-10-14 · architecture · controls · decisions

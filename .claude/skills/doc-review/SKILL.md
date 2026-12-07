@@ -27,6 +27,8 @@ Also read `CLAUDE.md` (framing and sanitization rules), `docs/glossary.md` and `
    - Every claim about the private system is something the documentation already supports. "In production",
      "led", "always", "never" are claims: check them like numbers.
    - What is *not* done is not implied (see "What is not audited" in `docs/audits.md`).
+   - A figure is presented as a snapshot with its date (ADR 0010), never as current: no "so far", "today",
+     "currently" next to a number.
 2. **Framing** (CLAUDE.md, "Framing rules").
    - Who did what: the owner designed and operates; much of the code was written by the agent under the
      owner's direction and review. Never imply hand-written code, never imply the agent decides.

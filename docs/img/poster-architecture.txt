@@ -1,5 +1,5 @@
 # image-manifest
-# image: poster-architecture.png sha256=06ef6b343fcb36dbf309b62521edcf936a4f8f1ebcbc2b26a9e7a8cb44d11180
+# image: poster-architecture.png sha256=14c8b958aad22a9819280d5d4dd5b09d01104782bf98f9d70268089e3aab5cce
 # source: tools/poster.html, rendered by tools/poster.py (A4 architecture poster; aggregate numbers only)
 # visible text below
 
@@ -18,22 +18,19 @@ Playwright
 Bash
 GitHub Actions
 THE FUNNEL
-it discards far more than it sends
-~14,800
+a snapshot of 2026-10-14 · triage and pipeline are separate files · not to scale
+~15,200
 Capture
 Public sources, deduplicated; one capture mode per source
-822
+858
 Triage
 Read in depth; a written analysis and a reason for every call
-332
+333
 Pipeline
 Closed vocabularies, schema-checked, dated owner rules
-G1–G12
-Compose & gate
-CV built from one fact library, then 12 blocking checks
-77
+78
 Sent
-Immutable record; follow-up and portal signals tracked
+CV composed from one fact library, past the gate below; immutable record, follow-up tracked
 AGENT
 Proposes
 analysis, fit, call probability, a composed CV
@@ -61,13 +58,13 @@ Writes dated rules; a rule is never edited in place
 Reads and approves every document's full text
 Performs every submission
 Reviews the agent's discards and reopens the wrong ones
-THE AGENT NEVER
+THE AGENT NEVER · a policy, partly enforced by scripts
 submits an application
 sends a message for the owner
 invents a fact, metric or date
 changes a state on its own
 THE APPLICATION GATE
-each check was born from a real failure · red blocks
+red blocks · some checks came from failures, others from design
 G1
 Structure, unresolved markers
 G2
@@ -93,7 +90,7 @@ Expectation declared
 G12
 Human approval, fingerprinted
 DECISIONS THAT DEFINE THE SYSTEM
-9 ADRs in the repository
+10 ADRs in the repository
 Approval before send
 The agent prepares; only the human approves the full text and submits.
 Gates block
@@ -103,15 +100,15 @@ When a rule changes, discards made under the old version are surfaced again.
 One source of facts
 Each fact lives in one file; every CV variant is composed from it.
 EVALUATING THE AGENT
-measured against the owner's decisions
+measured against the owner's decisions · snapshot of 2026-10-14
 TWO METRICS, NEVER MIXED
 Fit ≠ call probability
 "Would they pick me?" vs. "will anyone read it?". The second is calibrated with a Brier score.
 RECOMMENDATIONS
-33 approved by the owner
-8 of them later dropped at the posting audit
+35 approved by the owner
+7 of them later dropped, at the audit or before sending
 DISCARDS
-5 of 789 reopened
+5 of 823 reopened
 the owner reviews the agent's discards, not only its picks
 github.com/maaferna/job-search-agent-system
 Public-safe · no personal data, employers or postings · board images use invented data

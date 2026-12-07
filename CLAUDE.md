@@ -14,18 +14,18 @@ holds:
   the social card, all by `tools/`;
 - `scripts/` — the sanitization gate, the link and anchor checker, the numbers check and the hook installer;
 - `.claude/skills/` — the skills that maintain this repository: `doc-review` before committing text,
-  `refresh-numbers` to update the published figures, `publish-check` before a push or a release, `new-adr`
-  for a new decision record.
+  `publish-check` before a push or a release, `new-adr` for a new decision record.
 
 The private system lives in a sibling folder and is the **read-only source** for this repository.
 
 ## The private source — READ ONLY
 
 - Path: `/home/mparraf/myprojects/resume_latex/`
-- Allowed: **read** files there to understand the design and to recompute aggregate numbers.
+- Allowed: **read** files there to understand the design. The aggregate numbers were measured there once,
+  read only, and are frozen (ADR 0010).
 - **Never**: write, edit, commit, regenerate, or run any script that writes in that folder (board
-  generator, radar, pipeline, build, `check.sh` with side effects). If a number needs a script there,
-  use a read-only invocation or recompute it here from read-only reads.
+  generator, radar, pipeline, build, `check.sh` with side effects). The numbers are not recomputed
+  (ADR 0010); if a published figure is found to be wrong, verify it with a read-only command only.
 - Nothing is copied verbatim from there. Everything is **rewritten** here and passes the sanitization
   list below before it is written. This applies to code too: private scripts explain their rules with the
   real cases that produced them, so a mechanism is reimplemented in `reference/`, never copied.
@@ -68,10 +68,11 @@ holds the private-source path, job-board names, the owner's name and the stopwor
 and its content is never written into a tracked file: the list would leak what it protects. Without it,
 the gate only runs its static patterns — the full gate is the one on the owner's machine.
 
-**Numbers.** Every aggregate number lives in `docs/numbers.yaml`; `scripts/check_numbers.py` fails when the
-README (both languages), `docs/metrics.md`, the poster or another page says something else. Change the YAML
-first, then each place the check points to, then regenerate the poster. Never edit a check to make it pass:
-if a sentence changed, review the check with it.
+**Numbers.** Every aggregate number lives in `docs/numbers.yaml`, a frozen snapshot of 2026-10-14 (ADR 0010):
+it is not refreshed. `scripts/check_numbers.py` fails when the README (both languages), `docs/metrics.md`, a
+poster or another page says another figure or another date. If a figure is found to be wrong, correct the
+YAML first, then each place the check points to, then regenerate the posters. Never edit a check to make it
+pass: if a sentence changed, review the check with it.
 
 **Before every commit:** run `make check` (needs `pip install -r requirements-dev.txt`, Node and Chrome): the
 sanitization gate (it must print `OK`), links and anchors, published numbers, spelling, the schema, the unit

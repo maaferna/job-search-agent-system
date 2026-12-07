@@ -150,7 +150,9 @@ posting ranked below worse ones, and a panel kept re-estimating it by hand.
 
 **Control.** Two metrics — fit (employer's view) and call probability (channel × fit × competition) — and
 an audit that asks of every column: one question? one scale? comparable across rows? does it age while
-displayed as fixed? does anyone recompute it by hand? ([metrics](metrics.md)).
+displayed as fixed? does anyone recompute it by hand? ([metrics](metrics.md)). The same question shaped the numbers
+published here: a dated snapshot, not figures that pretend to be current
+([ADR 0010](decisions/0010-published-numbers-are-a-frozen-snapshot.md)).
 
 ## A status said "finished" and the board said "pending"
 

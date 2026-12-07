@@ -1,7 +1,7 @@
 # Changelog
 
 Changes to this public repository. The private system it documents has its own history; the numbers here
-are refreshed from it (see [`docs/numbers.yaml`](docs/numbers.yaml)). Versions follow
+are a snapshot of it taken on 2026-10-14 (see [`docs/numbers.yaml`](docs/numbers.yaml)). Versions follow
 [semantic versioning](https://semver.org) loosely: a major version changes the structure of the documentation,
 a minor one adds a document, a mechanism or an image, a patch fixes text or numbers.
 
@@ -34,6 +34,19 @@ a minor one adds a document, a mechanism or an image, a patch fixes text or numb
   instead; a fourteenth lesson (a role hidden to raise coverage) gives ADR 0007 its origin.
 - The agent's boundaries show what keeps each one today — script, instruction or the owner — and the
   proposed hardening; the weakest row, the approval command, is named.
+
+**Numbers and posters**
+- Numbers are a frozen snapshot of 2026-10-14 ([ADR 0010](docs/decisions/0010-published-numbers-are-a-frozen-snapshot.md)):
+  every page, poster and the social card states the date, and the `refresh-numbers` skill is retired.
+  A [proposal](docs/proposals/end-of-search-closure.md) states how a finished search could keep its
+  insights before its data is removed; nothing of it is decided.
+- The figures were measured once, before the snapshot was frozen. The count of recommendations
+  dropped after authorization was corrected (one prepared application had been counted as dropped) and
+  relabeled: dropped at the posting audit *or before sending*.
+- Posters: the overview shows triage and pipeline as two populations, replaces the 0.6 % ring with an
+  agent-vs-owner matrix, a ratio of discards per document sent instead of an unverifiable "0", and a list
+  of what is not checked; neither poster claims any longer that every check came from a failure; neither
+  the architecture poster nor the social card puts the gate in the funnel's quantity row any longer.
 
 **Examples**
 - The `compose-cv` skill, translated from the private original: the eighth example skill.

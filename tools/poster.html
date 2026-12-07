@@ -24,7 +24,7 @@ main{padding:0 56px}
 .t{font:600 19px Montserrat;margin:4px 0 6px}
 .d{color:var(--mut);font-size:13.5px;line-height:1.5}
 /* funnel */
-.funnel{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;align-items:end}
+.funnel{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-items:end}
 .stage{position:relative}
 .bar{border-radius:8px 8px 0 0;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 55%,transparent),color-mix(in srgb,var(--c) 12%,transparent))}
 .num{font:800 30px Montserrat;color:var(--c);margin-bottom:6px}
@@ -73,13 +73,12 @@ footer .m{font-family:'Liberation Mono',monospace;color:var(--mut)}
   </div>
 </div>
 <main>
-  <div class="sec" style="--c:var(--blue)"><b></b><span>THE FUNNEL</span><i></i><em>it discards far more than it sends</em></div>
+  <div class="sec" style="--c:var(--blue)"><b></b><span>THE FUNNEL</span><i></i><em>a snapshot of 2026-10-14 · triage and pipeline are separate files · not to scale</em></div>
   <div class="funnel">
-    <div class="stage" style="--c:var(--blue)"><div class="num">~14,800</div><div class="bar" style="height:120px"></div><div class="card"><div class="t">Capture</div><div class="d">Public sources, deduplicated; one capture mode per source</div></div></div>
-    <div class="stage" style="--c:var(--cyan)"><div class="num">822</div><div class="bar" style="height:84px"></div><div class="card"><div class="t">Triage</div><div class="d">Read in depth; a written analysis and a reason for every call</div></div></div>
-    <div class="stage" style="--c:var(--violet)"><div class="num">332</div><div class="bar" style="height:58px"></div><div class="card"><div class="t">Pipeline</div><div class="d">Closed vocabularies, schema-checked, dated owner rules</div></div></div>
-    <div class="stage" style="--c:var(--amber)"><div class="num">G1–G12</div><div class="bar" style="height:40px"></div><div class="card"><div class="t">Compose &amp; gate</div><div class="d">CV built from one fact library, then 12 blocking checks</div></div></div>
-    <div class="stage" style="--c:var(--green)"><div class="num">77</div><div class="bar" style="height:24px"></div><div class="card"><div class="t">Sent</div><div class="d">Immutable record; follow-up and portal signals tracked</div></div></div>
+    <div class="stage" style="--c:var(--blue)"><div class="num">~15,200</div><div class="bar" style="height:120px"></div><div class="card"><div class="t">Capture</div><div class="d">Public sources, deduplicated; one capture mode per source</div></div></div>
+    <div class="stage" style="--c:var(--cyan)"><div class="num">858</div><div class="bar" style="height:84px"></div><div class="card"><div class="t">Triage</div><div class="d">Read in depth; a written analysis and a reason for every call</div></div></div>
+    <div class="stage" style="--c:var(--violet)"><div class="num">333</div><div class="bar" style="height:58px"></div><div class="card"><div class="t">Pipeline</div><div class="d">Closed vocabularies, schema-checked, dated owner rules</div></div></div>
+    <div class="stage" style="--c:var(--green)"><div class="num">78</div><div class="bar" style="height:24px"></div><div class="card"><div class="t">Sent</div><div class="d">CV composed from one fact library, past the gate below; immutable record, follow-up tracked</div></div></div>
   </div>
   <div class="human">
     <div class="card" style="--c:var(--amber)"><div class="lab">AGENT</div><div class="t">Proposes</div><div class="d">analysis, fit, call probability, a composed CV</div></div>
@@ -96,9 +95,9 @@ footer .m{font-family:'Liberation Mono',monospace;color:var(--mut)}
     <div class="card" style="--c:var(--rose)"><div class="lab">OWNER · HUMAN</div><div class="t">Designs, decides and operates</div>
       <ul style="--c:var(--rose)"><li>Designed the process, rules, controls and data architecture</li><li>Writes dated rules; a rule is never edited in place</li><li>Reads and approves every document's full text</li><li>Performs every submission</li><li>Reviews the agent's discards and reopens the wrong ones</li></ul></div>
   </div>
-  <div class="card bound"><div class="lab">THE AGENT NEVER</div><span>submits an application</span><span>sends a message for the owner</span><span>invents a fact, metric or date</span><span>changes a state on its own</span></div>
+  <div class="card bound"><div class="lab">THE AGENT NEVER · a policy, partly enforced by scripts</div><span>submits an application</span><span>sends a message for the owner</span><span>invents a fact, metric or date</span><span>changes a state on its own</span></div>
 
-  <div class="sec" style="--c:var(--amber)"><b></b><span>THE APPLICATION GATE</span><i></i><em>each check was born from a real failure · red blocks</em></div>
+  <div class="sec" style="--c:var(--amber)"><b></b><span>THE APPLICATION GATE</span><i></i><em>red blocks · some checks came from failures, others from design</em></div>
   <div class="gate">
     <div class="g" style="--c:var(--blue)"><b>G1</b><div>Structure, unresolved markers</div></div>
     <div class="g" style="--c:var(--blue)"><b>G2</b><div>Mechanics &amp; ATS reading</div></div>
@@ -114,7 +113,7 @@ footer .m{font-family:'Liberation Mono',monospace;color:var(--mut)}
     <div class="g" style="--c:var(--rose)"><b>G12</b><div>Human approval, fingerprinted</div></div>
   </div>
 
-  <div class="sec" style="--c:var(--cyan)"><b></b><span>DECISIONS THAT DEFINE THE SYSTEM</span><i></i><em>9 ADRs in the repository</em></div>
+  <div class="sec" style="--c:var(--cyan)"><b></b><span>DECISIONS THAT DEFINE THE SYSTEM</span><i></i><em>10 ADRs in the repository</em></div>
   <div class="four">
     <div class="card" style="--c:var(--blue)"><div class="t">Approval before send</div><div class="d">The agent prepares; only the human approves the full text and submits.</div></div>
     <div class="card" style="--c:var(--amber)"><div class="t">Gates block</div><div class="d">A warning gets read once and ignored. A red check stops the document.</div></div>
@@ -122,11 +121,11 @@ footer .m{font-family:'Liberation Mono',monospace;color:var(--mut)}
     <div class="card" style="--c:var(--green)"><div class="t">One source of facts</div><div class="d">Each fact lives in one file; every CV variant is composed from it.</div></div>
   </div>
 
-  <div class="sec" style="--c:var(--green)"><b></b><span>EVALUATING THE AGENT</span><i></i><em>measured against the owner's decisions</em></div>
+  <div class="sec" style="--c:var(--green)"><b></b><span>EVALUATING THE AGENT</span><i></i><em>measured against the owner's decisions · snapshot of 2026-10-14</em></div>
   <div class="evalg">
     <div class="card" style="--c:var(--violet)"><div class="lab">TWO METRICS, NEVER MIXED</div><div class="t">Fit ≠ call probability</div><div class="d">"Would they pick me?" vs. "will anyone read it?". The second is calibrated with a Brier score.</div></div>
-    <div class="card" style="--c:var(--green)"><div class="lab">RECOMMENDATIONS</div><div class="big">33 <small>approved by the owner</small></div><div class="d" style="margin-top:8px">8 of them later dropped at the posting audit</div></div>
-    <div class="card" style="--c:var(--amber)"><div class="lab">DISCARDS</div><div class="big">5 <small>of 789 reopened</small></div><div class="d" style="margin-top:8px">the owner reviews the agent's discards, not only its picks</div></div>
+    <div class="card" style="--c:var(--green)"><div class="lab">RECOMMENDATIONS</div><div class="big">35 <small>approved by the owner</small></div><div class="d" style="margin-top:8px">7 of them later dropped, at the audit or before sending</div></div>
+    <div class="card" style="--c:var(--amber)"><div class="lab">DISCARDS</div><div class="big">5 <small>of 823 reopened</small></div><div class="d" style="margin-top:8px">the owner reviews the agent's discards, not only its picks</div></div>
   </div>
 </main>
 <footer><span class="m">github.com/maaferna/job-search-agent-system</span><span>Public-safe · no personal data, employers or postings · board images use invented data</span></footer>

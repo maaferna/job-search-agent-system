@@ -20,7 +20,7 @@ scripts/          capture, scoring, gates, generators, QA
 
 ## Layer 1 — Facts
 
-<a href="img/poster-architecture.png"><img align="right" width="280" alt="Architecture poster: the funnel from about 14,800 postings seen to 77 documents sent, who does what between the agent and the owner, the twelve checks of the application gate, four design decisions and how the agent is evaluated" src="img/poster-architecture.png"></a>
+<a href="img/poster-architecture.png"><img align="right" width="280" alt="Architecture poster: the funnel from about 15,200 postings seen to 78 documents sent, who does what between the agent and the owner, the twelve checks of the application gate, four design decisions and how the agent is evaluated" src="img/poster-architecture.png"></a>
 
 - **Master profile.** Every role, date, metric, tool and credential, each with its evidence and the date
   it was confirmed by the owner. Corrections are written with the date and the reason ("this said X

@@ -43,10 +43,10 @@ CHECKS = [
     ("README.md", r"\| Agent discards the owner reopened \| (?P<discards_reopened>\d+) of (?P<triage_discarded>\d+) \|"),
     ("README.md", r"authorized all (?P<recommended>\d+) of its recommendations; (?P<recommended_sent>\d+) were sent "
                   r"and (?P<recommended_dropped>\d+) were dropped"),
-    ("README.md", r"(?P<compositions>\d+) tailored CVs so far"),
+    ("README.md", r"(?P<compositions>\d+) tailored CVs by (?P<as_of>[\d-]+)"),
     ("README.md", r"the owner\s+reopened (?P<discards_reopened>\d+) of (?P<triage_discarded>\d+)\."),
     # docs/metrics.md
-    ("docs/metrics.md", r"Measured from the private repository on (?P<as_of>[\d-]+)"),
+    ("docs/metrics.md", r"A snapshot of (?P<as_of>[\d-]+), measured once in the private repository"),
     ("docs/metrics.md", r"\(read only, (?P<as_of>[\d-]+)\)"),
     ("docs/metrics.md", r"\| Commits since the system started \(Aug 2026\) \| (?P<commits>\d+) \|"),
     ("docs/metrics.md", r"\| Agent skills \| (?P<skills>\d+) \|"),
@@ -86,6 +86,9 @@ CHECKS = [
     ("tools/poster.html", r'<div class="num">(?P<pipeline>\d+)</div><div class="bar" style="height:58px">'),
     ("tools/poster.html", r'<div class="num">(?P<sent>\d+)</div><div class="bar" style="height:24px">'),
     ("tools/poster.html", r"Works through (?P<skills>\d+) written skills"),
+    ("tools/poster.html", r"a snapshot of (?P<as_of>[\d-]+) · triage and pipeline"),
+    ("tools/poster.html", r"owner's decisions · snapshot of (?P<as_of>[\d-]+)"),
+    ("README.md", r"\| Period measured \| [\d-]+ → (?P<as_of>[\d-]+), one search \|"),
     ("tools/poster.html", r"(?P<adrs>\d+) ADRs in the repository"),
     ("tools/poster.html", r'<div class="big">(?P<recommended>\d+) <small>approved by the owner</small></div>'
                           r'<div class="d"[^>]*>(?P<recommended_dropped>\d+) of them'),
@@ -104,11 +107,15 @@ CHECKS = [
     ("tools/poster-overview.html", r'data-v="(?P<recommended_sent>\d+)"></div><div style="--c:#E8833A" data-v="(?P<recommended_dropped>\d+)"></div>'
                                    r'<div style="--c:#9AA8BA" data-v="(?P<recommended_pending>\d+)">'),
     ("tools/poster-overview.html", r"all (?P<recommended>\d+) were authorized"),
+    ("tools/poster-overview.html", r"<th>agent recommended<br><small>at authorization</small></th><td>(?P<recommended>\d+)</td>"),
+    ("tools/poster-overview.html", r"a snapshot of (?P<as_of>[\d-]+), private system"),
+    ("tools/poster-overview.html", r"(?P<recommended_dropped>\d+) picks were dropped later"),
     ("tools/poster-overview.html", r'data-total="(?P<triage_discarded>\d+)" data-part="(?P<discards_reopened>\d+)"'),
     ("tools/poster-overview.html", r"against <b>(?P<sent>\d+) documents sent"),
-    ("tools/poster-overview.html", r"<span>(?P<compositions>\d+) so far · each choice"),
+    ("tools/poster-overview.html", r"<span>(?P<compositions>\d+) by (?P<as_of>[\d-]+) · each choice"),
     # the social card
     ("tools/social-card.html", r'<div class="n">~(?P<seen__en>[\d,]+)</div><div class="l">postings seen'),
+    ("tools/social-card.html", r"figures: a snapshot of (?P<as_of>[\d-]+)"),
     ("tools/social-card.html", r'<div class="n">(?P<triage>\d+)</div><div class="l">analyzed in writing'),
     ("tools/social-card.html", r'<div class="n">(?P<sent>\d+)</div><div class="l">sent, by the human'),
 ]

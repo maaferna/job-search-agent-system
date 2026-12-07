@@ -14,3 +14,4 @@ Each one was made after a real failure or a real trade-off (see [lessons](../les
 | [0007](0007-every-role-is-named.md) | Every past role is always named; text is shortened, roles are never omitted |
 | [0008](0008-capture-modes-by-source.md) | Capture modes chosen by what each source requires |
 | [0009](0009-board-published-as-synthetic-screenshots.md) | The board is published only as screenshots of invented data, each covered by a checked manifest |
+| [0010](0010-published-numbers-are-a-frozen-snapshot.md) | Published numbers are a frozen, dated snapshot |

@@ -9,7 +9,7 @@
 **An agentic decision-support system for a job search:** capture postings, triage them against explicit
 rules, compose a CV for each posting from a library of verified facts, pass it through quality checks and
 record every decision — with a human reading and approving every document, and making every submission.
-About 14,800 postings seen, 822 analyzed in writing, 77 documents sent (as of October 2026): it discards far
+About 15,200 postings seen, 858 analyzed in writing, 78 documents sent (as of October 2026): it discards far
 more than it sends.
 
 [Architecture](docs/architecture.md) · [The board](docs/board.md) · [Audits](docs/audits.md) ·
@@ -29,8 +29,8 @@ more than it sends.
 >   orden.
 > - **Quién decide:** ningún documento sale sin que el autor lea y apruebe su texto completo, y el envío
 >   siempre lo hace el autor.
-> - **No es un bot que postula en masa:** a octubre de 2026, unos 14.800 avisos vistos, 822 analizados
->   por escrito y 77 postulaciones enviadas.
+> - **No es un bot que postula en masa:** a octubre de 2026, unos 15.200 avisos vistos, 858 analizados
+>   por escrito y 78 postulaciones enviadas.
 > - **Qué se publica:** el sistema real es privado porque contiene datos personales; aquí está su diseño,
 >   con capturas generadas con **datos inventados**.
 >
@@ -41,7 +41,7 @@ more than it sends.
 
 ## What this project demonstrates
 
-<a href="docs/img/poster-overview.png"><img align="right" width="300" alt="Overview poster: motivation, the seven-step workflow with the three human decisions marked, key components, example results from invented data, the funnel from about 14,800 postings seen to 77 documents sent, how the agent's picks and discards were reviewed by the owner, design principles and impact" src="docs/img/poster-overview.png"></a>
+<a href="docs/img/poster-overview.png"><img align="right" width="300" alt="Overview poster: motivation, the seven-step workflow with the three human decisions marked, key components, example results from invented data, the funnel from about 15,200 postings seen to 78 documents sent, how the agent's picks and discards were reviewed by the owner, design principles and impact" src="docs/img/poster-overview.png"></a>
 
 - **Governing an agent, not just using one.** Written procedures (skills), explicit boundaries, a human
   approval tied to the exact text approved, and rules the agent must cite with their date
@@ -53,7 +53,7 @@ more than it sends.
 - **One CV per posting, composed, not written.** For each posting the agent reads its requirements,
   picks the closest role family and proposes what to put in front — headline, summary, which variant of
   each role, order, projects, skills — with the reason for each choice and the gaps it cannot cover; the
-  owner decides. The facts never change, only their selection: 76 tailored CVs so far, and on the
+  owner decides. The facts never change, only their selection: 76 tailored CVs by 2026-10-14, and on the
   [invented example](examples/latex/compositions/applications/2026-10-12-contoso-data-engineer/composition-report.md)
   the tailored CV covers 81 % of the posting's terms against 65 % and 74 % for the two showcase CVs built
   from the same facts ([how a CV is composed](docs/posting-lifecycle.md#6--composition--one-cv-per-posting-proposed-by-the-agent)).
@@ -180,24 +180,26 @@ submit — and the owner sees the agent's composition report before approving. D
 
 ## Numbers
 
-**Measured on 2026-10-13** in the private repository, read only. Every figure published here comes from
-[`docs/numbers.yaml`](docs/numbers.yaml), and CI checks that the README, the metrics page, the
+**Measured on 2026-10-14** in the private repository, read only. The figures are a snapshot of that day,
+shown as an example of the system's scale; they are not kept current
+([ADR 0010](docs/decisions/0010-published-numbers-are-a-frozen-snapshot.md)). Every figure published here comes
+from [`docs/numbers.yaml`](docs/numbers.yaml), and CI checks that the README, the metrics page, the
 posters and every other page that quotes a figure agree with it.
 
 | | |
 |---|---|
-| Unique postings seen from public sources | ~14,800 |
-| Postings analyzed in writing (triage) | 822 |
-| Opportunities recorded in the pipeline | 332 |
-| Documents actually sent | 77 |
-| Agent recommendations: authorized by the owner / dropped later at the posting audit | 33 / 8 |
-| Agent discards the owner reopened | 5 of 789 |
+| Unique postings seen from public sources | ~15,200 |
+| Postings analyzed in writing (triage) | 858 |
+| Opportunities recorded in the pipeline | 333 |
+| Documents actually sent | 78 |
+| Agent recommendations: authorized by the owner / dropped later, at the audit or before sending | 35 / 7 |
+| Agent discards the owner reopened | 5 of 823 |
 | Per-application quality checks | 12 |
 | Agent skills (written procedures) | 25 |
 | Scripts | 35 |
 | Repository QA blocks (`check.sh`) | 25 |
-| Commits (small, reviewed) | 876 |
-| Period of active development | August 2026 → today |
+| Commits (small, reviewed) | 892 |
+| Period measured | 2026-08 → 2026-10-14, one search |
 
 **For every document sent, more than ten opportunities were discarded with a written reason**
 (about a thousand discards between triage and pipeline). Every document sent was read and approved by the
@@ -207,10 +209,10 @@ left by accident with a CV approved for another employer — that failure is the
 [first lesson](docs/lessons.md#the-document-that-was-sent-was-not-the-one-that-was-composed).
 
 **The agent is evaluated against the owner's decisions, in both directions.** Its picks: the owner authorized
-all 33 of its recommendations; 24 were sent and 8 were dropped later, at the posting audit (GO / NO-GO). Its
+all 35 of its recommendations; 27 were sent and 7 were dropped later, at the posting audit (GO / NO-GO) or before sending. Its
 discards — the error that is easiest to miss, since nobody looks at a posting again once it is discarded: the
-owner reopened 5 of 789. See [`docs/metrics.md`](docs/metrics.md) for definitions, how each number is
-recomputed, and the calibration of the call probability.
+owner reopened 5 of 823. See [`docs/metrics.md`](docs/metrics.md) for definitions, how each number was
+measured, and the calibration of the call probability.
 
 ## Repository map
 
@@ -226,11 +228,12 @@ recomputed, and the calibration of the call probability.
 | [`docs/metrics.md`](docs/metrics.md) | Fit score vs. call probability: two numbers that are never mixed |
 | [`docs/lessons.md`](docs/lessons.md) | Real failures turned into controls |
 | [`docs/decisions/`](docs/decisions/) | Architecture decision records |
+| [`docs/proposals/`](docs/proposals/) | Designs not yet decided: [closing a search](docs/proposals/end-of-search-closure.md) |
 | [`docs/glossary.md`](docs/glossary.md) | Every term with one meaning, and the Spanish words of the screenshots |
 | [`docs/numbers.yaml`](docs/numbers.yaml) | The single source of every published number, checked in CI |
 | [`examples/`](examples/) | Invented example data, the pipeline JSON Schema, eight translated agent skills, the [Claude Code settings and hooks](examples/claude/), local-model prompts, a `CLAUDE.md` template, and a [compiling LaTeX example](examples/latex/) of fragments and compositions |
 | [`reference/`](reference/) | Working minimal versions of six mechanisms: closed-vocabulary validator, dated rules, fit and call probability, per-application gate, ATS coverage, rendered-page test |
-| [`.claude/skills/`](.claude/skills/) | The four skills this repository is maintained with: [`doc-review`](.claude/skills/doc-review/SKILL.md) (editorial review), [`refresh-numbers`](.claude/skills/refresh-numbers/SKILL.md), [`publish-check`](.claude/skills/publish-check/SKILL.md) and [`new-adr`](.claude/skills/new-adr/SKILL.md) |
+| [`.claude/skills/`](.claude/skills/) | The three skills this repository is maintained with: [`doc-review`](.claude/skills/doc-review/SKILL.md) (editorial review), [`publish-check`](.claude/skills/publish-check/SKILL.md) and [`new-adr`](.claude/skills/new-adr/SKILL.md) |
 | [`tools/`](tools/) | How the published images are produced: board screenshots from invented data, CV previews, the two posters and the social card — each gated before it is written |
 
 ## Run the reference code

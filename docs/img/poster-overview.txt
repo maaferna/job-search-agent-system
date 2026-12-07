@@ -1,5 +1,5 @@
 # image-manifest
-# image: poster-overview.png sha256=4460f73dc843dad69fd1ff09d0cbba3ca1f038b6585cf5619ec6f2d1241f2f09
+# image: poster-overview.png sha256=f795e2a64165ce07887125b4dab313b844fc4ae31a3605dc710fa6add2af14f6
 # source: tools/poster-overview.html, rendered by tools/poster.py (overview infographic poster; aggregate numbers only)
 # visible text below
 
@@ -72,44 +72,47 @@ call_probability: 3   # %, at submission
 gaps: ["orchestrator X"]
 5
 EVALUATION RESULTS
-· measured in the private system
+· a snapshot of 2026-10-14, private system
 Postings analyzed
-822
+858
 Documents sent
-77
+78
 Recommendations authorized
-33/33
+35/35
 Discards reopened
-5/789
-Sent without the owner approving the full text
-0
-The funnel
+5/823
+Discarded with a written reason, per document sent
+>10
+Two files, two populations
+TRIAGE · POSTINGS READ
 Seen
-14,800
+15,200
 Analyzed
-822
+858
+PIPELINE · OPPORTUNITIES WORKED
 Pipeline
-332
+333
 Sent
-77
-postings at each stage · bar length on a log scale
+78
+only postings the owner authorizes enter the pipeline · bar length on a log scale
 What happened to the agent's recommendations
-24
-8
+27
+7
 1
 sent after the posting audit
-dropped at the posting audit (GO / NO-GO)
+dropped at the audit or before sending
 pending
-all 33 were authorized by the owner
-The agent's discards, reviewed by the owner
-0.6 %
-kept as discarded
-reopened by the owner
-5 of 789 discards reopened · 784 kept
+all 35 were authorized by the owner
+Agent vs. owner, both directions
+	owner agreed	owner overturned
+agent recommended
+at authorization	35	0
+agent discarded	818	5
+7 picks were dropped later, at the audit or before sending · a discard nobody re-read cannot be overturned: the 5 are a lower bound
 6
 OUTPUTS
 One tailored CV per posting
-76 so far · each choice explained, gaps declared
+76 by 2026-10-14 · each choice explained, gaps declared
 A written analysis per posting
 verdict and reason, kept even when nobody answers
 The board (HTML)
@@ -124,19 +127,17 @@ Gates block, never warn
 exceptions are written down, never coded in
 Rules carry dates
 a changed rule reopens the discards it justified
-Every failure becomes a control
-each check traces to a real lesson
+Failures become controls
+a map shows which checks came from a lesson, which from design
 8
-IMPACT
-Fewer, better applications: about a thousand opportunities discarded with a written reason against 77 documents sent — none without the owner reading and approving it, every one submitted by hand.
-Focused
-effort
-Every claim
-traceable
-A measured
-agent
-The human
-decides
+IMPACT AND LIMITS
+Fewer, better applications: about a thousand opportunities discarded with a written reason against 78 documents sent — each one read and approved by the owner, every one submitted by the owner.
+NOT CHECKED
+spelling and grammar
+state transitions
+gate runs are not logged
+approval fingerprint only since late Sep 2026
+most boundaries are policy, not mechanism
 TECHNOLOGIES
 Claude Code
 agent · skills · hooks

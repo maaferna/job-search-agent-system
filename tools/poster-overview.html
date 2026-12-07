@@ -1,7 +1,7 @@
 <!doctype html>
 <!-- Overview poster (1024×1536 CSS px, rendered at 2x): the infographic companion of tools/poster.html.
      Source of docs/img/poster-overview.png: edit here, then run python3 tools/poster.py. Every number must match
-     docs/numbers.yaml (scripts/check_numbers.py); the bars and the ring are drawn from the numbers on the page.
+     docs/numbers.yaml (scripts/check_numbers.py); the bars and the matrix are drawn from the numbers on the page.
      The screenshots are the published images of docs/img (invented data). tools/qr-repo.svg was made once with
      segno (QR of the repository URL). -->
 <html><head><meta charset="utf-8">
@@ -65,14 +65,21 @@ pre .r{color:#FF8A80}pre .k{color:#8EC9FF}pre .s{color:#B9E39A}pre .c{color:#7D8
 .stack div{background:var(--c);color:#fff;font-weight:800;display:grid;place-items:center;font-size:11px}
 .leg div{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--ink2);margin:3px 0}
 .leg i{width:10px;height:10px;border-radius:2px;background:var(--c)}
-.ring{display:flex;gap:12px;align-items:center;justify-content:center}
+.mx{width:100%;border-collapse:collapse;font-size:11px;margin-top:4px}
+.mx th{font-weight:600;color:var(--mut);padding:3px 4px;text-align:left}
+.mx thead th{text-align:center}
+.mx td{font:800 18px Montserrat;color:var(--ink);text-align:center;padding:5px 4px;background:var(--soft);border:2px solid var(--card)}
+.mx td.r{color:#C8463D}
+.grp{font-size:9.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin:8px 0 -4px;border-top:1px dashed var(--line);padding-top:5px}
+.grp:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.limits{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:12px;color:var(--ink2)}
+.limits b{font:800 12px Montserrat;color:#C8463D;letter-spacing:.06em;margin-right:4px}
+.limits span:before{content:"✗ ";color:#C8463D;font-weight:800}
 /* bottom */
 .list>div{display:flex;gap:8px;align-items:flex-start;margin:9px 0}
 .list svg.i{width:20px;height:20px;stroke:var(--green)}
 .list p b{display:block;font-size:13px}
 .list p span{color:var(--mut);font-size:12px;line-height:1.35}
-.imp{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:16px;text-align:center;font-size:12px;font-weight:700;line-height:1.3}
-.imp svg.i{width:34px;height:34px;stroke:var(--green);margin:0 auto 4px;display:block}
 footer{position:absolute;left:0;right:0;bottom:0;height:90px;background:var(--ink);color:#fff;display:grid;grid-template-columns:1.9fr 1fr 0.75fr;padding:12px 22px;gap:22px}
 footer h4{font:800 11px Montserrat;letter-spacing:.12em;margin-bottom:8px;color:#C9D6E6}
 footer .tech{display:flex;gap:13px;align-items:center}
@@ -95,10 +102,7 @@ footer .auth{font-size:10.5px;line-height:1.5;color:#DCE6F2}
   <symbol id="list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/></symbol>
   <symbol id="browser" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M6 6.5h.01M9 6.5h.01M7 14l2 2 4-4"/></symbol>
   <symbol id="check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
-  <symbol id="target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
-  <symbol id="link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
   <symbol id="chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
-  <symbol id="hand" viewBox="0 0 24 24"><path d="M8 13V5a1.5 1.5 0 0 1 3 0v6M11 10V3.5a1.5 1.5 0 0 1 3 0V11M14 10V5a1.5 1.5 0 0 1 3 0v8c0 4-2.5 8-7 8-3 0-4.5-1.5-6-4l-2-3.5a1.5 1.5 0 0 1 2.6-1.5L8 15"/></symbol>
   <symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
 </svg>
 
@@ -176,40 +180,45 @@ footer .auth{font-size:10.5px;line-height:1.5;color:#DCE6F2}
   </div>
 
   <div class="card">
-    <h2><b>5</b>Evaluation results <span style="font:600 11px Lato;color:var(--mut);text-transform:none;margin-left:4px">· measured in the private system</span></h2>
+    <h2><b>5</b>Evaluation results <span style="font:600 11px Lato;color:var(--mut);text-transform:none;margin-left:4px">· a snapshot of 2026-10-14, private system</span></h2>
     <div class="ev">
       <div class="tiles">
-        <div class="tile"><span>Postings analyzed</span><b>822</b></div>
-        <div class="tile"><span>Documents sent</span><b>77</b></div>
-        <div class="tile"><span>Recommendations authorized</span><b>33<small>/33</small></b></div>
-        <div class="tile"><span>Discards reopened</span><b>5<small>/789</small></b></div>
-        <div class="tile" style="grid-column:span 2"><span>Sent without the owner approving the full text</span><b>0</b></div>
+        <div class="tile"><span>Postings analyzed</span><b>858</b></div>
+        <div class="tile"><span>Documents sent</span><b>78</b></div>
+        <div class="tile"><span>Recommendations authorized</span><b>35<small>/35</small></b></div>
+        <div class="tile"><span>Discards reopened</span><b>5<small>/823</small></b></div>
+        <div class="tile" style="grid-column:span 2"><span>Discarded with a written reason, per document sent</span><b>&gt;10</b></div>
       </div>
       <div class="chart" id="funnel">
-        <h3>The funnel</h3>
-        <div class="fb" style="--c:#2F6FB5"><span>Seen</span><div><i data-v="14800"></i></div></div>
-        <div class="fb" style="--c:#3E8FA8"><span>Analyzed</span><div><i data-v="822"></i></div></div>
-        <div class="fb" style="--c:#7B61C4"><span>Pipeline</span><div><i data-v="332"></i></div></div>
-        <div class="fb" style="--c:#2E8B57"><span>Sent</span><div><i data-v="77"></i></div></div>
-        <div class="note">postings at each stage · bar length on a log scale</div>
+        <h3>Two files, two populations</h3>
+        <div class="grp">triage · postings read</div>
+        <div class="fb" style="--c:#2F6FB5"><span>Seen</span><div><i data-v="15200"></i></div></div>
+        <div class="fb" style="--c:#3E8FA8"><span>Analyzed</span><div><i data-v="858"></i></div></div>
+        <div class="grp">pipeline · opportunities worked</div>
+        <div class="fb" style="--c:#7B61C4"><span>Pipeline</span><div><i data-v="333"></i></div></div>
+        <div class="fb" style="--c:#2E8B57"><span>Sent</span><div><i data-v="78"></i></div></div>
+        <div class="note">only postings the owner authorizes enter the pipeline · bar length on a log scale</div>
       </div>
       <div class="chart">
         <h3>What happened to the agent's recommendations</h3>
         <div class="stack" id="recs">
-          <div style="--c:#2E8B57" data-v="24"></div><div style="--c:#E8833A" data-v="8"></div><div style="--c:#9AA8BA" data-v="1"></div>
+          <div style="--c:#2E8B57" data-v="27"></div><div style="--c:#E8833A" data-v="7"></div><div style="--c:#9AA8BA" data-v="1"></div>
         </div>
         <div class="leg">
           <div style="--c:#2E8B57"><i></i>sent after the posting audit</div>
-          <div style="--c:#E8833A"><i></i>dropped at the posting audit (GO / NO-GO)</div>
+          <div style="--c:#E8833A"><i></i>dropped at the audit or before sending</div>
           <div style="--c:#9AA8BA"><i></i>pending</div>
         </div>
-        <div class="note">all 33 were authorized by the owner</div>
+        <div class="note">all 35 were authorized by the owner</div>
       </div>
       <div class="chart">
-        <h3>The agent's discards, reviewed by the owner</h3>
-        <div class="ring"><svg id="ring" width="118" height="118" viewBox="0 0 42 42" data-total="789" data-part="5"></svg>
-          <div class="leg"><div style="--c:#2F6FB5"><i></i>kept as discarded</div><div style="--c:#C8463D"><i></i>reopened by the owner</div></div></div>
-        <div class="note" id="ringnote"></div>
+        <h3>Agent vs. owner, both directions</h3>
+        <table class="mx" id="mx" data-total="823" data-part="5">
+          <thead><tr><th></th><th>owner agreed</th><th>owner overturned</th></tr></thead>
+          <tr><th>agent recommended<br><small>at authorization</small></th><td>35</td><td>0</td></tr>
+          <tr><th>agent discarded</th><td id="kept"></td><td class="r" id="reopened"></td></tr>
+        </table>
+        <div class="note">7 picks were dropped later, at the audit or before sending · a discard nobody re-read cannot be overturned: the 5 are a lower bound</div>
       </div>
     </div>
   </div>
@@ -217,7 +226,7 @@ footer .auth{font-size:10.5px;line-height:1.5;color:#DCE6F2}
   <div class="row" style="grid-template-columns:1fr 1fr 1.1fr">
     <div class="card list">
       <h2><b>6</b>Outputs</h2>
-      <div><svg class="i"><use href="#doc"/></svg><p><b>One tailored CV per posting</b><span>76 so far · each choice explained, gaps declared</span></p></div>
+      <div><svg class="i"><use href="#doc"/></svg><p><b>One tailored CV per posting</b><span>76 by 2026-10-14 · each choice explained, gaps declared</span></p></div>
       <div><svg class="i"><use href="#list"/></svg><p><b>A written analysis per posting</b><span>verdict and reason, kept even when nobody answers</span></p></div>
       <div><svg class="i"><use href="#chart"/></svg><p><b>The board (HTML)</b><span>today, pipeline, funnel and presence, generated daily</span></p></div>
       <div><svg class="i"><use href="#lock"/></svg><p><b>An immutable sent record</b><span>what the recruiter read is never rebuilt</span></p></div>
@@ -227,18 +236,13 @@ footer .auth{font-size:10.5px;line-height:1.5;color:#DCE6F2}
       <div><svg class="i"><use href="#check"/></svg><p><b>Approval before send</b><span>bound to a fingerprint of the approved text</span></p></div>
       <div><svg class="i"><use href="#check"/></svg><p><b>Gates block, never warn</b><span>exceptions are written down, never coded in</span></p></div>
       <div><svg class="i"><use href="#check"/></svg><p><b>Rules carry dates</b><span>a changed rule reopens the discards it justified</span></p></div>
-      <div><svg class="i"><use href="#check"/></svg><p><b>Every failure becomes a control</b><span>each check traces to a real lesson</span></p></div>
+      <div><svg class="i"><use href="#check"/></svg><p><b>Failures become controls</b><span>a map shows which checks came from a lesson, which from design</span></p></div>
     </div>
     <div class="card">
-      <h2><b>8</b>Impact</h2>
+      <h2><b>8</b>Impact and limits</h2>
       <p class="t">Fewer, better applications: about a thousand opportunities discarded with a written reason against
-        <b>77 documents sent</b> — none without the owner reading and approving it, every one submitted by hand.</p>
-      <div class="imp">
-        <div><svg class="i"><use href="#target"/></svg>Focused<br>effort</div>
-        <div><svg class="i"><use href="#link"/></svg>Every claim<br>traceable</div>
-        <div><svg class="i"><use href="#chart"/></svg>A measured<br>agent</div>
-        <div><svg class="i"><use href="#hand"/></svg>The human<br>decides</div>
-      </div>
+        <b>78 documents sent</b> — each one read and approved by the owner, every one submitted by the owner.</p>
+      <div class="limits"><b>NOT CHECKED</b><span>spelling and grammar</span><span>state transitions</span><span>gate runs are not logged</span><span>approval fingerprint only since late Sep 2026</span><span>most boundaries are policy, not mechanism</span></div>
     </div>
   </div>
 </main>
@@ -253,7 +257,7 @@ footer .auth{font-size:10.5px;line-height:1.5;color:#DCE6F2}
 </footer>
 
 <script>
-// Bars, stack and ring are drawn from the numbers written on the page, so a number is stated once.
+// Bars, stack and matrix are drawn from the numbers written on the page, so a number is stated once.
 const fb = [...document.querySelectorAll("#funnel i")];
 const max = Math.log10(Math.max(...fb.map((i) => +i.dataset.v)));
 for (const i of fb) {
@@ -263,11 +267,8 @@ for (const i of fb) {
 }
 const parts = [...document.querySelectorAll("#recs div")];
 for (const p of parts) { p.style.flex = p.dataset.v; p.textContent = p.dataset.v; }
-const ring = document.getElementById("ring"), total = +ring.dataset.total, part = +ring.dataset.part;
-const c = 2 * Math.PI * 15.9155, share = part / total;
-ring.innerHTML = `<circle cx="21" cy="21" r="15.9155" fill="none" stroke="#2F6FB5" stroke-width="6"/>` +
-  `<circle cx="21" cy="21" r="15.9155" fill="none" stroke="#C8463D" stroke-width="6" stroke-dasharray="${Math.max(share * c, 1.2)} ${c}" transform="rotate(-90 21 21)"/>` +
-  `<text x="21" y="22.5" text-anchor="middle" font-size="6.5" font-weight="800" fill="#0F1B2D" font-family="Montserrat">${(100 * share).toFixed(1)} %</text>`;
-document.getElementById("ringnote").textContent = `${part} of ${total} discards reopened · ${total - part} kept`;
+const mx = document.getElementById("mx"), total = +mx.dataset.total, part = +mx.dataset.part;
+document.getElementById("kept").textContent = total - part;
+document.getElementById("reopened").textContent = part;
 </script>
 </body></html>
